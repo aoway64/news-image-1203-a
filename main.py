@@ -21,4 +21,8 @@ if size > MAX_BYTES:
 
 os.makedirs(OUT_DIR, exist_ok=True)
 shutil.copyfile(SOURCE, TARGET)
+copied = os.path.getsize(TARGET)
+if copied != size:
+    print(f"copy mismatch: {TARGET} is {copied} bytes, expected {size}", file=sys.stderr)
+    sys.exit(1)
 print(f"wrote {TARGET} ({size} bytes)")
